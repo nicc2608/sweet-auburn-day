@@ -122,14 +122,14 @@
 #sad-landing .event .loc{display: flex; align-items: flex-start; gap: 8px; padding-top: 16px; border-top: 1px solid var(--card-line); font-weight: 500; font-size: 16px; line-height: 1.3;}
 #sad-landing .event .loc .icon{flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--card-accent);}
 #sad-landing .event:hover{transform: translateY(-6px); box-shadow: 0 14px 28px rgb(2 2 2 / .22);}
-#sad-landing .where{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); grid-template-areas: "head map" "info map"; grid-template-rows: auto 1fr; gap: 40px 80px; padding: var(--section-y) var(--gutter); background: var(--white);}
+#sad-landing .where{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); grid-template-areas: "head ." "info map"; grid-template-rows: auto 1fr; gap: 40px 80px; padding: var(--section-y) var(--gutter); background: var(--white);}
 #sad-landing .where .eyebrow{color: var(--ink);}
 #sad-landing .where-head{grid-area: head; display: grid; gap: 24px;}
 #sad-landing .where-head .tone{display: block;}
 #sad-landing .where-head h2{font-size: calc(var(--h2) * .78);}
 #sad-landing .where-intro{font-size: 18px; line-height: 1.5;}
 #sad-landing .where-info{grid-area: info;}
-#sad-landing .map-card{grid-area: map; align-self: start; margin: 0; padding: 16px; background: var(--white); color: var(--ink);}
+#sad-landing .map-card{grid-area: map; align-self: center; margin: 0; padding: 16px; background: var(--white); color: var(--ink);}
 #sad-landing .map{width: 100%; aspect-ratio: 1; background: var(--white); border: 1.5px solid var(--ink); font-family: var(--body);}
 #sad-landing .map-card figcaption{padding-top: 12px; font-size: 14px; line-height: 1.35;}
 #sad-landing .map-pin{display: block; text-decoration: none;}
@@ -137,9 +137,16 @@
 #sad-landing .map-pin:hover span,#sad-landing .map-pin:focus-visible span{background: var(--ink); transform: scale(1.15);}
 #sad-landing .place{display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 16px; padding: 16px 0; border-bottom: 1px solid rgb(2 2 2 / .25);}
 #sad-landing .place:first-child{padding-top: 0;}
-#sad-landing .place-num{grid-row: 1 / span 2; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 2px solid var(--white); border-radius: 50%; background: var(--ink); color: var(--gold); font: 400 18px/1 var(--display);}
+#sad-landing .place-num{grid-row: 1 / span 3; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 2px solid var(--white); border-radius: 50%; background: var(--ink); color: var(--gold); font: 400 18px/1 var(--display);}
 #sad-landing .place h3{font: 500 22px/1.25 var(--body);}
 #sad-landing .place p{font-size: 17px; line-height: 1.4;}
+#sad-landing .place .place-addr{font-size: 15px;}
+#sad-landing .place .place-addr a,#sad-landing .place .place-addr a:hover,#sad-landing .place .place-addr a:focus-visible{color: var(--brown); font: inherit; letter-spacing: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; background: none; transform: none; opacity: 1;}
+#sad-landing .place h3 a,#sad-landing .place h3 a:hover,#sad-landing .place h3 a:focus-visible{font: inherit; letter-spacing: inherit; color: inherit; text-decoration: none; transform: none;}
+#sad-landing .place h3 a{padding: 0 2px; margin: 0 -2px; background-image: linear-gradient(var(--gold), var(--gold)), linear-gradient(var(--ink), var(--ink)); background-repeat: no-repeat; background-position: 0 100%, 0 100%; background-size: 0% 100%, 100% 1px; transition: background-size .3s var(--ease); -webkit-box-decoration-break: clone; box-decoration-break: clone;}
+#sad-landing .place h3 a:hover,#sad-landing .place h3 a:focus-visible{background-size: 100% 100%, 100% 1px;}
+#sad-landing .place h3 .ext{font-size: .75em;}
+#sad-landing .place p + p{margin-top: 4px;}
 #sad-landing .where-note{padding-top: 20px; font-size: 17px; line-height: 1.4;}
 #sad-landing .where-cta{display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 32px;}
 #sad-landing .where-cta p{font: 400 20px/1.2 var(--display); text-transform: uppercase;}
@@ -432,7 +439,7 @@ body.admin-bar #sad-landing .nav{top:32px}
         <li class="reveal" style="--i:2"><article class="event event-b"><p class="time">11 AM – 5 PM</p><h3 class="act">Block Party</h3><p class="tag">Close out the day with live music, local vendors, great food, and community.</p><p class="loc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span>Front Porch on Auburn</span></p></article></li>
         <li class="reveal"><article class="event event-k"><p class="time">12:30 PM · Art Opening</p><h3 class="act">Sweet Auburn Exhibits</h3><ul class="exhibits"><li><img class="exhibit-logo" src="https://nicc2608.github.io/sweet-auburn-day/Landing/Partners/dashboard-white.png" alt="Dashboard" width="40" height="40" loading="lazy"><p><strong>The Next 50 Years Art Exhibit</strong> curated by Dashboard.</p></li><li><img class="exhibit-logo" src="https://nicc2608.github.io/sweet-auburn-day/Landing/Partners/auc-woodruff-white.svg" alt="Atlanta University Center Robert W. Woodruff Library" width="182" height="40" loading="lazy"><p><strong>The Women of Sweet Auburn Archival Exhibit</strong> presented by the Atlanta University Center Robert W. Woodruff Library.</p></li></ul><p class="loc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span>Haugabrooks Gallery + Events</span></p></article></li>
         <li class="reveal" style="--i:1"><article class="event event-b"><p class="time">2:30 PM</p><h3 class="act">Salon: Sweet Auburn's Legacy</h3><p class="tag">Join intimate conversations with Sue Ross (PhotoGriot), Cheneé Joseph (HDDC) and the Mayor's Office of Cultural Affairs.</p><p class="loc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span>Haugabrooks Gallery + Events</span></p></article></li>
-        <li class="reveal" style="--i:2"><article class="event event-y"><p class="time">4 PM &amp; 5 PM</p><h3 class="act">Tiny Desk-Style Concerts</h3><p class="tag">Two intimate sets, one incredible night. Details coming soon.</p><p class="loc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span>Madam C.J. Walker Museum</span></p></article></li>
+        <li class="reveal" style="--i:2"><article class="event event-y"><p class="time">4 PM &amp; 5 PM</p><h3 class="act">Tiny Desk-Style Concerts</h3><p class="tag">Two intimate sets, one incredible night, with <strong>Kermit Walker &amp; the Jazz Prophets</strong>, featuring vocals by <strong>Fenix</strong>.</p><p class="loc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span>Madam C.J. Walker Museum</span></p></article></li>
       </ol>
     </section>
 
@@ -498,22 +505,25 @@ body.admin-bar #sad-landing .nav{top:32px}
               <text x="68" y="292" font-size="9" letter-spacing="1.5" fill="#854302">DATE</text>
               <text x="68" y="312" font-size="16">SAT · DEC 5 · 2026</text>
             </g>
-            <g class="pp-right"><circle cx="368" cy="104" r="40" fill="none" stroke="#020202" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 6"/><circle cx="466" cy="96" r="40" fill="none" stroke="#020202" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 6"/><circle cx="418" cy="190" r="40" fill="none" stroke="#020202" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 6"/><circle cx="360" cy="276" r="40" fill="none" stroke="#020202" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 6"/><circle cx="470" cy="272" r="40" fill="none" stroke="#020202" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 6"/><g class="pp-stamp" style="--d:0.60s" transform="translate(368 104) rotate(-12)">
+            <g class="pp-right"><circle cx="372" cy="88" r="36" fill="none" stroke="#020202" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 6"/><circle cx="488" cy="96" r="36" fill="none" stroke="#020202" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 6"/><circle cx="366" cy="190" r="36" fill="none" stroke="#020202" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 6"/><circle cx="486" cy="192" r="36" fill="none" stroke="#020202" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 6"/><circle cx="372" cy="290" r="36" fill="none" stroke="#020202" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 6"/><circle cx="490" cy="286" r="36" fill="none" stroke="#020202" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 6"/><g class="pp-stamp" style="--d:0.60s" transform="translate(372 88) rotate(-12) scale(.9)">
         <g class="pp-stamp-in"><circle r="40" fill="none" stroke="#854302" stroke-width="3.5"/><circle r="33" fill="none" stroke="#854302" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <text y="-6" fill="#854302" font-size="10" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">MUNICIPAL</text><text y="8" fill="#854302" font-size="11" text-anchor="middle">MARKET</text>
-        <text y="24" fill="#854302" font-size="8" text-anchor="middle" letter-spacing="1">★ 01 ★</text></g></g><g class="pp-stamp" style="--d:1.15s" transform="translate(466 96) rotate(8)">
+        <text y="-6" fill="#854302" font-size="11" text-anchor="middle">HAUGA-</text><text y="8" fill="#854302" font-size="11" text-anchor="middle">BROOKS</text>
+        <text y="24" fill="#854302" font-size="8" text-anchor="middle" letter-spacing="1">★ 01 ★</text></g></g><g class="pp-stamp" style="--d:1.10s" transform="translate(488 96) rotate(8) scale(.9)">
         <g class="pp-stamp-in"><circle r="40" fill="none" stroke="#020202" stroke-width="3.5"/><circle r="33" fill="none" stroke="#020202" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <text y="-6" fill="#020202" font-size="11" text-anchor="middle">LITTLE</text><text y="8" fill="#020202" font-size="11" text-anchor="middle">LOAF</text>
-        <text y="24" fill="#020202" font-size="8" text-anchor="middle" letter-spacing="1">★ 02 ★</text></g></g><g class="pp-stamp" style="--d:1.70s" transform="translate(418 190) rotate(-5)">
+        <text y="-6" fill="#020202" font-size="10" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">MUNICIPAL</text><text y="8" fill="#020202" font-size="11" text-anchor="middle">MARKET</text>
+        <text y="24" fill="#020202" font-size="8" text-anchor="middle" letter-spacing="1">★ 02 ★</text></g></g><g class="pp-stamp" style="--d:1.60s" transform="translate(366 190) rotate(-5) scale(.9)">
         <g class="pp-stamp-in"><circle r="40" fill="none" stroke="#b8860b" stroke-width="3.5"/><circle r="33" fill="none" stroke="#b8860b" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <text y="-6" fill="#b8860b" font-size="11" text-anchor="middle">FIRE</text><text y="8" fill="#b8860b" font-size="10" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">STATION 6</text>
-        <text y="24" fill="#b8860b" font-size="8" text-anchor="middle" letter-spacing="1">★ 03 ★</text></g></g><g class="pp-stamp" style="--d:2.25s" transform="translate(360 276) rotate(10)">
+        <text y="-6" fill="#b8860b" font-size="11" text-anchor="middle">LITTLE</text><text y="8" fill="#b8860b" font-size="11" text-anchor="middle">LOAF</text>
+        <text y="24" fill="#b8860b" font-size="8" text-anchor="middle" letter-spacing="1">★ 03 ★</text></g></g><g class="pp-stamp" style="--d:2.10s" transform="translate(486 192) rotate(10) scale(.9)">
         <g class="pp-stamp-in"><circle r="40" fill="none" stroke="#854302" stroke-width="3.5"/><circle r="33" fill="none" stroke="#854302" stroke-width="1.5" stroke-dasharray="3 3"/>
         <text y="-6" fill="#854302" font-size="11" text-anchor="middle">SWEET</text><text y="8" fill="#854302" font-size="10" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">ME GOOD</text>
-        <text y="24" fill="#854302" font-size="8" text-anchor="middle" letter-spacing="1">★ 04 ★</text></g></g><g class="pp-stamp" style="--d:2.80s" transform="translate(470 272) rotate(-8)">
+        <text y="24" fill="#854302" font-size="8" text-anchor="middle" letter-spacing="1">★ 04 ★</text></g></g><g class="pp-stamp" style="--d:2.60s" transform="translate(372 290) rotate(-8) scale(.9)">
         <g class="pp-stamp-in"><circle r="40" fill="none" stroke="#020202" stroke-width="3.5"/><circle r="33" fill="none" stroke="#020202" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <text y="-6" fill="#020202" font-size="11" text-anchor="middle">C.J.</text><text y="8" fill="#020202" font-size="11" text-anchor="middle">WALKER</text>
-        <text y="24" fill="#020202" font-size="8" text-anchor="middle" letter-spacing="1">★ 05 ★</text></g></g></g>
+        <text y="-6" fill="#020202" font-size="11" text-anchor="middle">FIRE</text><text y="8" fill="#020202" font-size="10" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">STATION 6</text>
+        <text y="24" fill="#020202" font-size="8" text-anchor="middle" letter-spacing="1">★ 05 ★</text></g></g><g class="pp-stamp" style="--d:3.10s" transform="translate(490 286) rotate(6) scale(.9)">
+        <g class="pp-stamp-in"><circle r="40" fill="none" stroke="#b8860b" stroke-width="3.5"/><circle r="33" fill="none" stroke="#b8860b" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text y="-6" fill="#b8860b" font-size="11" text-anchor="middle">C.J.</text><text y="8" fill="#b8860b" font-size="11" text-anchor="middle">WALKER</text>
+        <text y="24" fill="#b8860b" font-size="8" text-anchor="middle" letter-spacing="1">★ 06 ★</text></g></g></g>
           </g>
           <defs><clipPath id="pp-photo-clip"><rect x="68" y="156" width="78" height="96" rx="4"/></clipPath><linearGradient id="pp-spine" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
         </svg>
@@ -539,11 +549,12 @@ body.admin-bar #sad-landing .nav{top:32px}
 
       <div class="where-info">
         <ol class="places">
-          <li class="place reveal"><span class="place-num" aria-hidden="true">1</span><h3>Municipal Market</h3><p>Lunch specials, 12 PM · 209 Edgewood Ave SE</p></li>
-          <li class="place reveal"><span class="place-num" aria-hidden="true">2</span><h3>Little Loaf Deli</h3><p>381 Edgewood Ave SE</p></li>
-          <li class="place reveal"><span class="place-num" aria-hidden="true">3</span><h3>Historic Fire Station No. 6</h3><p>Bus tour tickets + start, 10 AM · 450 Auburn Ave NE</p></li>
-          <li class="place reveal"><span class="place-num" aria-hidden="true">4</span><h3>Sweet Me Good</h3><p>321 Edgewood Ave SE</p></li>
-          <li class="place reveal"><span class="place-num" aria-hidden="true">5</span><h3>Madam C.J. Walker Museum</h3><p>Tiny Desk-Style Concerts, 4 PM &amp; 5 PM</p></li>
+          <li class="place reveal"><span class="place-num" aria-hidden="true">1</span><h3><a href="https://hddc.org/haugabrooks-2/" target="_blank" rel="noopener">Haugabrooks Gallery<span class="ext" aria-hidden="true"> ↗</span></a></h3><p class="place-addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=364+Auburn+Ave+NE+Atlanta+GA" target="_blank" rel="noopener">364 Auburn Ave NE</a></p><p>The 1929 home of Haugabrooks Funeral Home, now HDDC's gallery and event space.</p></li>
+          <li class="place reveal"><span class="place-num" aria-hidden="true">2</span><h3><a href="https://municipalmarketatl.com/" target="_blank" rel="noopener">Municipal Market (Sweet Auburn Curb Market)<span class="ext" aria-hidden="true"> ↗</span></a></h3><p class="place-addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=209+Edgewood+Ave+SE+Atlanta+GA" target="_blank" rel="noopener">209 Edgewood Ave SE</a></p><p>Also known as the Curb Market, this historic, open-air market hall is home to 30 local food vendors.</p></li>
+          <li class="place reveal"><span class="place-num" aria-hidden="true">3</span><h3><a href="https://littleloafdeli.com/" target="_blank" rel="noopener">Little Loaf Deli<span class="ext" aria-hidden="true"> ↗</span></a></h3><p class="place-addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=381+Edgewood+Ave+SE+Atlanta+GA" target="_blank" rel="noopener">381 Edgewood Ave SE</a></p><p>The affordable neighborhood deli inside the Goodr Community Market.</p></li>
+          <li class="place reveal"><span class="place-num" aria-hidden="true">4</span><h3><a href="https://www.sweetmegood.com/" target="_blank" rel="noopener">Sweet Me Good<span class="ext" aria-hidden="true"> ↗</span></a></h3><p class="place-addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=321+Edgewood+Ave+SE+Atlanta+GA" target="_blank" rel="noopener">321 Edgewood Ave SE</a></p><p>Holiday Cinnamon rolls, bundtcake cheesecakes, dessert tastings and more.</p></li>
+          <li class="place reveal"><span class="place-num" aria-hidden="true">5</span><h3><a href="https://www.nps.gov/malu/planyourvisit/firestation_no_6.htm" target="_blank" rel="noopener">Fire Station No. 6<span class="ext" aria-hidden="true"> ↗</span></a></h3><p class="place-addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=39+Boulevard+NE+Atlanta+GA" target="_blank" rel="noopener">39 Boulevard NE</a></p><p>The 1894 firehouse, part of the Martin Luther King Jr. National Historical Park.</p></li>
+          <li class="place reveal"><span class="place-num" aria-hidden="true">6</span><h3><a href="https://www.madamecjwalkermuseum.com/" target="_blank" rel="noopener">Madam C.J. Walker Museum<span class="ext" aria-hidden="true"> ↗</span></a></h3><p class="place-addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=54+Hilliard+St+NE+Atlanta+GA" target="_blank" rel="noopener">54 Hilliard St NE</a></p><p>A former Madam C.J. Walker beauty shop, and home to WERD radio.</p></li>
         </ol>
         <p class="where-note reveal">Community Activations run 11 AM – 5 PM across the district.</p>
         <p class="where-more reveal">Explore even more of the corridor at <a href="https://sageatlanta.plotsyft.com/" target="_blank" rel="noopener">sageatlanta.plotsyft.com</a></p>
@@ -564,6 +575,7 @@ body.admin-bar #sad-landing .nav{top:32px}
         <li class="reveal" style="--i:1"><img src="https://nicc2608.github.io/sweet-auburn-day/Landing/Partners/nps-mlk.png" alt="National Park Service, Martin Luther King, Jr. National Historical Park" width="900" height="342" loading="lazy"></li>
         <li class="reveal" style="--i:2"><img src="https://nicc2608.github.io/sweet-auburn-day/Landing/Partners/mayors-office.png" alt="Supported by ATL, Mayor’s Office of Cultural Affairs" width="1000" height="201" loading="lazy"></li>
         <li class="reveal" style="--i:3"><img src="https://nicc2608.github.io/sweet-auburn-day/Landing/Partners/dashboard.png" alt="Dashboard" width="480" height="480" loading="lazy"></li>
+        <li class="reveal" style="--i:4"><img src="https://nicc2608.github.io/sweet-auburn-day/Landing/Partners/sweet-auburn-works.png" alt="Sweet Auburn Works" width="520" height="100" loading="lazy"></li>
       </ul>
       <div class="names reveal">
         <div class="names-group">
@@ -716,12 +728,13 @@ if (motion) {
 /* Event map: MapLibre with free OpenFreeMap tiles, loaded only when the section gets close.
    Locations are approximate until HDDC confirms them. Offsets (in pixels) keep the close pins apart. */
 const MAP_PLACES = [
-  // The five passport stops. Edgewood Ave stops are placed from their street numbers; the links open the exact address.
-  { n: 1, name: 'Municipal Market', query: 'Sweet Auburn Municipal Market, 209 Edgewood Ave SE, Atlanta, GA', lng: -84.37970, lat: 33.75432, offset: [0, 0] },
-  { n: 2, name: 'Little Loaf Deli', query: 'Little Loaf Deli, 381 Edgewood Ave SE, Atlanta, GA', lng: -84.37390, lat: 33.75438, offset: [0, 0] },
-  { n: 3, name: 'Historic Fire Station No. 6', query: '450 Auburn Avenue NE, Atlanta, GA 30312', lng: -84.37310, lat: 33.75562, offset: [0, 0] },
+  // The six passport stops, in passport order. Edgewood Ave stops are placed from their street numbers; links open the exact address.
+  { n: 1, name: 'Haugabrooks Gallery', query: '364 Auburn Ave NE, Atlanta, GA', lng: -84.37572, lat: 33.75567, offset: [0, 0] },
+  { n: 2, name: 'Municipal Market (Sweet Auburn Curb Market)', query: 'Sweet Auburn Municipal Market, 209 Edgewood Ave SE, Atlanta, GA', lng: -84.37970, lat: 33.75432, offset: [0, 0] },
+  { n: 3, name: 'Little Loaf Deli', query: 'Little Loaf Deli, 381 Edgewood Ave SE, Atlanta, GA', lng: -84.37390, lat: 33.75438, offset: [0, 0] },
   { n: 4, name: 'Sweet Me Good', query: 'Sweet Me Good, 321 Edgewood Ave SE, Atlanta, GA', lng: -84.37555, lat: 33.75436, offset: [0, 0] },
-  { n: 5, name: 'Madam C.J. Walker Museum', query: 'Madam C.J. Walker Museum, 54 Hilliard St NE, Atlanta, GA', lng: -84.37672, lat: 33.75578, offset: [0, 0] },
+  { n: 5, name: 'Fire Station No. 6', query: '39 Boulevard NE, Atlanta, GA', lng: -84.37285, lat: 33.75548, offset: [0, 0] },
+  { n: 6, name: 'Madam C.J. Walker Museum', query: 'Madam C.J. Walker Museum, 54 Hilliard St NE, Atlanta, GA', lng: -84.37672, lat: 33.75578, offset: [-14, -12] },
 ];
 const MAPLIBRE = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl';
 

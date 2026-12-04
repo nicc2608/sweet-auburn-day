@@ -24,6 +24,7 @@ IMAGES = {
     'Landing/Partners/downtown-atl.png': '',
     'Landing/Partners/nps-mlk.png': '',
     'Landing/Partners/mayors-office.png': '',
+    'Landing/Partners/sweet-auburn-works.png': '',
     'Landing/Partners/auc-woodruff-white.svg': '',
 }
 

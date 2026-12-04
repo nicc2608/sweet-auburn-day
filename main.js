@@ -112,12 +112,13 @@ if (motion) {
 /* Event map: MapLibre with free OpenFreeMap tiles, loaded only when the section gets close.
    Locations are approximate until HDDC confirms them. Offsets (in pixels) keep the close pins apart. */
 const MAP_PLACES = [
-  // The five passport stops. Edgewood Ave stops are placed from their street numbers; the links open the exact address.
-  { n: 1, name: 'Municipal Market', query: 'Sweet Auburn Municipal Market, 209 Edgewood Ave SE, Atlanta, GA', lng: -84.37970, lat: 33.75432, offset: [0, 0] },
-  { n: 2, name: 'Little Loaf Deli', query: 'Little Loaf Deli, 381 Edgewood Ave SE, Atlanta, GA', lng: -84.37390, lat: 33.75438, offset: [0, 0] },
-  { n: 3, name: 'Historic Fire Station No. 6', query: '450 Auburn Avenue NE, Atlanta, GA 30312', lng: -84.37310, lat: 33.75562, offset: [0, 0] },
+  // The six passport stops, in passport order. Edgewood Ave stops are placed from their street numbers; links open the exact address.
+  { n: 1, name: 'Haugabrooks Gallery', query: '364 Auburn Ave NE, Atlanta, GA', lng: -84.37572, lat: 33.75567, offset: [0, 0] },
+  { n: 2, name: 'Municipal Market (Sweet Auburn Curb Market)', query: 'Sweet Auburn Municipal Market, 209 Edgewood Ave SE, Atlanta, GA', lng: -84.37970, lat: 33.75432, offset: [0, 0] },
+  { n: 3, name: 'Little Loaf Deli', query: 'Little Loaf Deli, 381 Edgewood Ave SE, Atlanta, GA', lng: -84.37390, lat: 33.75438, offset: [0, 0] },
   { n: 4, name: 'Sweet Me Good', query: 'Sweet Me Good, 321 Edgewood Ave SE, Atlanta, GA', lng: -84.37555, lat: 33.75436, offset: [0, 0] },
-  { n: 5, name: 'Madam C.J. Walker Museum', query: 'Madam C.J. Walker Museum, 54 Hilliard St NE, Atlanta, GA', lng: -84.37672, lat: 33.75578, offset: [0, 0] },
+  { n: 5, name: 'Fire Station No. 6', query: '39 Boulevard NE, Atlanta, GA', lng: -84.37285, lat: 33.75548, offset: [0, 0] },
+  { n: 6, name: 'Madam C.J. Walker Museum', query: 'Madam C.J. Walker Museum, 54 Hilliard St NE, Atlanta, GA', lng: -84.37672, lat: 33.75578, offset: [-14, -12] },
 ];
 const MAPLIBRE = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl';
 
