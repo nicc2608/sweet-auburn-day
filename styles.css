@@ -265,6 +265,12 @@ h2 { font: 400 var(--h2)/1 var(--display); text-transform: uppercase; }
 .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px 72px; width: fit-content; max-width: 100%; padding: 48px 72px; background: var(--white); }
 .logos li { display: flex; align-items: center; justify-content: center; height: 104px; }
 .logos img { width: auto; height: 100%; max-width: 320px; object-fit: contain; }
+/* Wider screens: all logos on one line, scaled down with the window so they always fit. */
+@media (min-width: 901px) {
+  .logos { flex-wrap: nowrap; gap: clamp(28px, 3.4vw, 48px); padding: 40px clamp(24px, 3.5vw, 56px); }
+  .logos li { height: clamp(56px, 5.6vw, 80px); flex: none; }
+  .logos img { max-width: clamp(180px, 17vw, 245px); }
+}
 /* Sponsors and partners without a logo yet, listed by name below the logo plate. */
 .names { display: grid; gap: 40px; width: 100%; max-width: 1080px; }
 .names-group { display: grid; gap: 18px; }

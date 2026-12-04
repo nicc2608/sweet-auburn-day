@@ -214,6 +214,9 @@
 #sad-landing .logos{display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px 72px; width: fit-content; max-width: 100%; padding: 48px 72px; background: var(--white);}
 #sad-landing .logos li{display: flex; align-items: center; justify-content: center; height: 104px;}
 #sad-landing .logos img{width: auto; height: 100%; max-width: 320px; object-fit: contain;}
+@media (min-width: 901px){#sad-landing .logos{flex-wrap: nowrap; gap: clamp(28px, 3.4vw, 48px); padding: 40px clamp(24px, 3.5vw, 56px);}
+#sad-landing .logos li{height: clamp(56px, 5.6vw, 80px); flex: none;}
+#sad-landing .logos img{max-width: clamp(180px, 17vw, 245px);}}
 #sad-landing .names{display: grid; gap: 40px; width: 100%; max-width: 1080px;}
 #sad-landing .names-group{display: grid; gap: 18px;}
 #sad-landing .names-title{font: 500 14px/1.2 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--brown);}
