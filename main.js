@@ -231,3 +231,51 @@ const stickyObserver = new IntersectionObserver((entries) => {
 });
 stickyObserver.observe(heroSection);
 stickyObserver.observe(finalRsvp);
+
+/* 2026 recap: floating button hides once the recap is on screen; lightbox for the photos. */
+const recapSection = document.getElementById('recap');
+const recapFab = document.querySelector('.recap-fab');
+if (recapSection && recapFab) {
+  new IntersectionObserver(([entry]) => {
+    const past = entry.isIntersecting || entry.boundingClientRect.top < 0;
+    recapFab.classList.toggle('hide', past);
+    recapFab.tabIndex = past ? -1 : 0;
+  }, { rootMargin: '0px 0px -30% 0px' }).observe(recapSection);
+}
+const lightbox = document.getElementById('lightbox');
+const recapItems = [...document.querySelectorAll('.recap-item')];
+if (lightbox && recapItems.length) {
+  const lbImg = lightbox.querySelector('.lb-img');
+  const lbCount = lightbox.querySelector('.lb-count');
+  let current = 0;
+  let opener = null;
+  const show = (i) => {
+    current = (i + recapItems.length) % recapItems.length;
+    const item = recapItems[current];
+    lbImg.src = item.dataset.full;
+    lbImg.alt = item.querySelector('img').alt;
+    lbCount.textContent = `${current + 1} / ${recapItems.length}`;
+    [current - 1, current + 1].forEach((n) => { new Image().src = recapItems[(n + recapItems.length) % recapItems.length].dataset.full; });
+  };
+  const open = (i) => { opener = document.activeElement; show(i); lightbox.hidden = false; document.documentElement.style.overflow = 'hidden'; lightbox.querySelector('.lb-close').focus(); };
+  const close = () => { lightbox.hidden = true; document.documentElement.style.overflow = ''; if (opener) opener.focus(); };
+  recapItems.forEach((item, i) => item.addEventListener('click', () => open(i)));
+  lightbox.querySelector('.lb-close').addEventListener('click', close);
+  lightbox.querySelector('.lb-prev').addEventListener('click', () => show(current - 1));
+  lightbox.querySelector('.lb-next').addEventListener('click', () => show(current + 1));
+  lightbox.addEventListener('click', (event) => { if (event.target === lightbox) close(); });
+  document.addEventListener('keydown', (event) => {
+    if (lightbox.hidden) return;
+    if (event.key === 'Escape') close();
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+  let startX = null;
+  lightbox.addEventListener('touchstart', (event) => { startX = event.touches[0].clientX; }, { passive: true });
+  lightbox.addEventListener('touchend', (event) => {
+    if (startX === null) return;
+    const dx = event.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+}

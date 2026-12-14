@@ -253,6 +253,37 @@ h2 { font: 400 var(--h2)/1 var(--display); text-transform: uppercase; }
 .where-more { padding-top: 12px; font-size: 17px; line-height: 1.4; }
 .where-more a { font-weight: 700; text-underline-offset: 3px; }
 
+/* 2026 recap: photo collage (CSS columns keep each photo's own shape) with a lightbox. */
+.recap { display: grid; justify-items: center; gap: 56px; padding: var(--section-y) var(--gutter); background: var(--white); text-align: center; }
+.recap-head { display: grid; justify-items: center; gap: 24px; max-width: 720px; }
+.recap-title { display: grid; justify-items: center; }
+.recap-title .script { display: block; margin-top: .02em; }
+.recap-title .script .script-svg { display: block; width: auto; height: 1.35em; max-width: 100%; margin: 0 auto; transform: rotate(-3deg); }
+.recap-intro { font-size: 18px; }
+.recap-grid { width: 100%; columns: 4 240px; column-gap: 12px; }
+.recap-grid li { break-inside: avoid; margin-bottom: 12px; }
+.recap-item { display: block; width: 100%; padding: 0; border: 0; background: var(--gold); cursor: zoom-in; overflow: hidden; }
+.recap-item img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease), opacity .3s; }
+.recap-item:hover img, .recap-item:focus-visible img { transform: scale(1.04); opacity: .92; }
+
+/* Floating 2026 Recap button. */
+.recap-fab { position: fixed; right: 24px; bottom: 24px; z-index: 25; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px 14px 18px; border-radius: 999px; background: var(--ink); color: var(--gold); font: 400 15px/1 var(--display); text-transform: uppercase; text-decoration: none; box-shadow: 0 10px 28px rgb(2 2 2 / .3); transition: transform .25s var(--ease), opacity .25s, visibility .25s, background-color .2s, color .2s; }
+.recap-fab svg { width: 20px; height: 20px; }
+.recap-fab:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+.recap-fab.hide { opacity: 0; visibility: hidden; transform: translateY(12px); }
+.js .recap-fab { animation: fab-in .6s var(--ease) 1.6s both; }
+@keyframes fab-in { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
+
+.lightbox { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 56px 72px; background: rgb(2 2 2 / .94); }
+.lightbox[hidden] { display: none; }
+.lb-img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 20px 60px rgb(0 0 0 / .5); }
+.lb-btn { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .12); color: var(--white); font: 400 34px/1 var(--body); cursor: pointer; transition: background-color .2s, color .2s; }
+.lb-btn:hover { background: var(--gold); color: var(--ink); }
+.lb-close { top: 16px; right: 16px; }
+.lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+.lb-count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: rgb(255 255 255 / .7); font-size: 14px; letter-spacing: .1em; }
+
 /* Sponsors and partners: yellow paper texture, with all logos together on one white plate. */
 .sponsors { display: grid; justify-items: center; gap: 72px; text-align: center; padding: var(--section-y) var(--gutter); background-color: var(--gold); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .05 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .05 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); background-blend-mode: multiply; }
 .sponsors-copy { display: grid; justify-items: center; gap: 36px; max-width: 640px; }
@@ -311,7 +342,7 @@ h2 { font: 400 var(--h2)/1 var(--display); text-transform: uppercase; }
   .headline { font-size: min(15.9vw, 118px); }
   .hero-intro { font-size: 17px; line-height: 1.45; }
   .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding: 96px 40px; }
-  .schedule, .passport-sec, .where, .sponsors { padding: 96px 40px; }
+  .schedule, .passport-sec, .where, .recap, .sponsors { padding: 96px 40px; }
   .where { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; }
   .footer { padding: 48px 40px; }
   .schedule { gap: 48px; }
@@ -328,7 +359,16 @@ h2 { font: 400 var(--h2)/1 var(--display); text-transform: uppercase; }
   body { font-size: 17px; }
   .eyebrow { font-size: 14px; }
   .hero-actions { flex-direction: column; }
-  .about, .schedule, .passport-sec, .where, .sponsors { padding: var(--section-y) 20px; }
+  .about, .schedule, .passport-sec, .where, .recap, .sponsors { padding: var(--section-y) 20px; }
+  .recap { gap: 32px; }
+  .recap-intro { font-size: 16px; }
+  .recap-grid { columns: 2; column-gap: 8px; }
+  .recap-grid li { margin-bottom: 8px; }
+  /* Phones: the recap button sits above the sticky RSVP bar. */
+  .recap-fab { right: 16px; bottom: 84px; padding: 12px 18px 12px 14px; font-size: 13px; }
+  .lightbox { padding: 64px 8px; }
+  .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; width: 44px; height: 44px; }
+  .lb-prev { left: 16px; } .lb-next { right: 16px; }
   .passport-sec { gap: 40px; }
   .stamps { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .stamp { width: 96px; height: 96px; font-size: 44px; }
@@ -415,6 +455,7 @@ h2 { font: 400 var(--h2)/1 var(--display); text-transform: uppercase; }
 @keyframes write-on { from { clip-path: inset(-20% 100% -20% -5%); } to { clip-path: inset(-20% -5% -20% -5%); } }
 
 @media (prefers-reduced-motion: reduce) {
+  .js .recap-fab { animation: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .event:hover { transform: none; }
